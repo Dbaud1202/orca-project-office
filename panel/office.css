@@ -97,7 +97,7 @@ nav button[aria-pressed="true"] { color: var(--fg); background: var(--hover); }
 }
 .agent-hover {
   position: absolute; z-index: 2; pointer-events: none;
-  display: grid; gap: 1px; max-width: min(118px, 44%);
+  display: grid; gap: 1px; max-width: min(170px, 48%);
   padding: 5px 8px; border: 1px solid #52778a; border-radius: 7px;
   background: #0e2131; color: #edf9ff; box-shadow: 0 4px 10px #030b13aa;
   transform: translateX(10px);
@@ -105,6 +105,13 @@ nav button[aria-pressed="true"] { color: var(--fg); background: var(--hover); }
 }
 .agent-hover[data-side="left"] { transform: translateX(calc(-100% - 10px)); }
 .agent-hover small { color: #b1c8d6; font-size: 10px; }
+.agent-hover em, .seat em {
+  display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  font-style: normal; font-size: 10px;
+}
+.agent-hover em { color: #edf9ff; opacity: .8; }
+.agent-hover em[hidden] { display: none; }
+.seat em { color: var(--fg); opacity: .75; }
 .agent-hover[data-state="working"] small { color: #67e9d8; }
 .agent-hover[data-state="waiting"] small { color: #ffc383; }
 #motion-toggle { margin-right: 3px; }
