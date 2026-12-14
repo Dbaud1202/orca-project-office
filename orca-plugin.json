@@ -1,0 +1,29 @@
+{
+  "manifestVersion": 2,
+  "id": "project-office",
+  "name": "프로젝트 사무실 · Project Office",
+  "version": "0.3.1",
+  "description": "프로젝트별 3D 사무실, 실시간 에이전트 좌석, 워크트리 업무 게시판",
+  "engines": {
+    "orca": ">=1.4.290"
+  },
+  "execution": "trusted-worker",
+  "pluginApi": 1,
+  "main": "worker.mjs",
+  "contributes": {
+    "panels": [
+      {
+        "id": "office",
+        "title": "프로젝트 사무실",
+        "icon": "blocks",
+        "entry": "panel/index.html"
+      }
+    ]
+  },
+  "capabilities": [
+    { "kind": "workspace:read" },
+    { "kind": "agent:read" },
+    { "kind": "agent:launch" },
+    { "kind": "storage:own" }
+  ]
+}

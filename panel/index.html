@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="./office.css">
+  <title>프로젝트 사무실</title>
+</head>
+<body>
+  <main>
+    <header class="masthead">
+      <div class="brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span> ORCA <b>/</b> OFFICE</div>
+      <button class="quiet square" id="refresh" type="button" aria-label="새로고침" title="새로고침">↻</button>
+    </header>
+    <h1>프로젝트 사무실</h1>
+    <div class="selectors">
+      <label>프로젝트<select id="project" disabled></select></label>
+      <label>워크스페이스<select id="workspace" disabled></select></label>
+    </div>
+    <p class="notice" id="notice" role="status" hidden></p>
+    <nav aria-label="사무실 화면">
+      <button id="show-office" type="button" aria-pressed="true">3D 사무실</button>
+      <button id="show-board" type="button" aria-pressed="false">업무 게시판 <span id="task-count"></span></button>
+    </nav>
+    <section id="office" aria-label="3D 사무실">
+      <div class="scene" id="scene">
+        <img class="poster" id="poster" src="./assets/office.png" alt="원목 책상과 네 로봇이 있는 미니어처 사무실">
+        <canvas id="room-canvas" aria-label="드래그해서 회전하는 3D 사무실"></canvas>
+        <div class="scene-label"><span></span><b id="room-name">PROJECT OFFICE</b></div>
+        <div class="scene-speech" id="scene-speech" aria-hidden="true" hidden></div>
+        <div class="agent-hover" id="agent-hover" aria-hidden="true" hidden><strong></strong><small></small></div>
+        <button class="scene-meeting" id="scene-meeting" type="button" aria-label="회의 연출 보기" hidden>회의 보기</button>
+        <div class="scene-tools">
+          <button id="motion-toggle" type="button" aria-label="사무실 움직임" title="사무실 움직임" aria-pressed="false" disabled>▶</button>
+          <button id="orbit-left" type="button" aria-label="왼쪽으로 회전" title="왼쪽으로 회전" disabled>↶</button>
+          <button id="orbit-home" type="button" aria-label="처음 시점으로" title="처음 시점으로" disabled>⌂</button>
+          <button id="orbit-right" type="button" aria-label="오른쪽으로 회전" title="오른쪽으로 회전" disabled>↷</button>
+        </div>
+      </div>
+      <div class="section-heading"><h2>에이전트 좌석</h2><span id="online">—</span></div>
+      <div id="seats" class="seats"></div>
+      <div id="other-agents" class="other-agents"></div>
+      <p class="hint" id="scene-hint">드래그해서 사무실을 둘러보거나 좌석을 눌러 업무를 등록하세요.</p>
+    </section>
+    <section id="board" aria-label="업무 게시판" hidden>
+      <div class="section-heading"><h2>워크스페이스 업무</h2><button class="quiet" id="new-task" type="button" disabled>＋ 업무 등록</button></div>
+      <div id="lanes" class="lanes"></div>
+    </section>
+    <dialog id="compose">
+      <form id="task-form">
+        <div class="section-heading"><h2>업무 등록</h2><button class="quiet square" id="cancel-compose" type="button" aria-label="닫기">×</button></div>
+        <p class="hint" id="compose-workspace"></p>
+        <label>담당 에이전트<select id="agent"></select></label>
+        <label>제목<input id="title" maxlength="100" placeholder="예: 로그인 화면 다듬기" required></label>
+        <label>작업 지시<textarea id="prompt" maxlength="4000" rows="5" placeholder="목표와 완료 조건을 적어 주세요." required></textarea></label>
+        <p class="notice" id="compose-error" role="alert" hidden></p>
+        <button class="primary" id="save-task" type="submit">게시판에 추가</button>
+      </form>
+    </dialog>
+  </main>
+  <script type="module" src="./office.mjs"></script>
+</body>
+</html>
