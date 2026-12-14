@@ -15,6 +15,7 @@ let workspaces = []
 let agents = []
 let rosterUnavailable = false
 let statesByAgent = Object.create(null)
+let workByAgent = Object.create(null)
 let tasks = []
 let drawing
 let directoryVersion = 0
@@ -79,6 +80,15 @@ function openForm(agent) {
   byId('title').focus()
 }
 
+// Board card title wins; otherwise Orca's own task title or the terminal title.
+function currentWork(rows, state, name) {
+  const row = rows.find((item) => (item.state === 'blocked' ? 'waiting' : item.state) === state)
+  if (!row) return ''
+  const card = tasks.find((task) => row.terminalId && task.terminalId === row.terminalId)
+  const text = (card?.title || row.task?.title || row.title || '').trim()
+  return text === name ? '' : text
+}
+
 function seatStatus(state) {
   return rosterUnavailable ? '상태 확인 불가' : statusText[state] ?? '업무 대기'
 }
@@ -91,6 +101,7 @@ function renderSeats() {
     groups.get(key).push(agent)
   }
   const states = Object.create(null)
+  const work = Object.create(null)
   function seat(key) {
     const rows = groups.get(key) ?? []
     const count = rows.length
@@ -108,7 +119,12 @@ function renderSeats() {
     icon.setAttribute('aria-hidden', 'true')
     const caption = element('span')
     const label = seatStatus(state)
+    work[key] = currentWork(rows, state, name)
     caption.append(element('strong', name), element('small', label + (count > 1 ? ' · ' + count + '개' : '')))
+    if (work[key]) {
+      caption.append(element('em', work[key]))
+      trigger.title = name + ' · ' + work[key]
+    }
     trigger.append(icon, caption)
     return trigger
   }
@@ -116,6 +132,7 @@ function renderSeats() {
   byId('other-agents').replaceChildren(...[...groups.keys()].filter((key) => !seats.includes(key)).map(seat))
   byId('online').textContent = rosterUnavailable ? '연결 확인 필요' : '세션 ' + agents.length + '개'
   statesByAgent = states
+  workByAgent = work
   drawing?.update(states)
 }
 
@@ -273,6 +290,7 @@ const meetingLabels = { queued: '회의 준비 중', gathering: '회의실로 �
 const hoverLabel = byId('agent-hover')
 const hoverName = hoverLabel.querySelector('strong')
 const hoverStatus = hoverLabel.querySelector('small')
+const hoverWork = hoverLabel.querySelector('em')
 
 function presentHover(match) {
   hoverLabel.hidden = !match
@@ -283,10 +301,13 @@ function presentHover(match) {
   const status = seatStatus(state)
   if (hoverName.textContent !== name) hoverName.textContent = name
   if (hoverStatus.textContent !== status) hoverStatus.textContent = status
+  const work = workByAgent[key] ?? ''
+  if (hoverWork.textContent !== work) hoverWork.textContent = work
+  hoverWork.hidden = !work
   hoverLabel.dataset.state = state ?? 'idle'
   hoverLabel.dataset.side = x > width / 2 ? 'left' : 'right'
   hoverLabel.style.left = x + 'px'
-  hoverLabel.style.top = Math.max(8, Math.min(height - 47, y - 10)) + 'px'
+  hoverLabel.style.top = Math.max(8, Math.min(height - hoverLabel.offsetHeight - 8, y - 10)) + 'px'
 }
 
 function presentMeeting(phase, speech) {
